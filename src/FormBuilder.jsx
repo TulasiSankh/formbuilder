@@ -1,5 +1,7 @@
 import React, { useState } from "react"
 import "./FormBuilder.css"
+import "bootstrap/dist/css/bootstrap.min.css";
+
 import {
   FaHeading,
   FaParagraph,
@@ -96,7 +98,10 @@ const FormBuilder = () => {
             <label className="field-label">Checkboxes</label>
             <div>
               <label>
-                <input type="checkbox" /> Option 1
+                <input type="checkbox" /> Required
+              </label><br />
+              <label>
+                <input type="checkbox" /> Calculated
               </label>
             </div>
           </div>
@@ -107,20 +112,27 @@ const FormBuilder = () => {
             <label className="field-label">Radio Buttons</label>
             <div>
               <label>
-                <input type="radio" name="radioGroup" /> Option 1
+                <input type="radio" name="radioGroup" /> option1
+              </label><br />
+               <label>
+                <input type="radio" name="radioGroup" /> option2
               </label>
             </div>
           </div>
         )
       case "Select List":
         return (
-          <div className="field-wrapper">
-            <label className="field-label">Select List</label>
-            <select className="form-control">
-              <option>Option 1</option>
-              <option>Option 2</option>
-            </select>
-          </div>
+          <div className="custom-select-wrapper">
+  <label className="field-label">Select List</label>
+  <div className="select-container">
+    <select className="form-control custom-select">
+      <option>List1</option>
+      <option>List2</option>
+    </select>
+    <span className="select-icon">▼</span>
+  </div>
+</div>
+
         )
       case "Hidden Field":
         return <input type="hidden" />
@@ -320,19 +332,7 @@ const FormBuilder = () => {
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={() => handleDrop(row.id, col.id)}
                     >
-                      <div className="col-header">
-                        <input
-                          type="range"
-                          min="10"
-                          max="100"
-                          value={col.width}
-                          onChange={(e) => handleWidthChange(row.id, col.id, e.target.value)}
-                          title="Adjust Width"
-                        />
-                        <button className="delete-btn small" onClick={() => deleteColumn(row.id, col.id)}>
-                          ✖
-                        </button>
-                      </div>
+                      
                       {col.fields.length === 0 ? (
                         <div className="placeholder">➕ Drop field here</div>
                       ) : (
